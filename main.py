@@ -17,6 +17,8 @@ def main(): # Main function to run the game
             if event.type == pygame.QUIT: # Check if the window is closed
                 return # Exit the game loop
 
+        player.update(dt) # Update the player's state based on input
+        
         screen.fill((0, 0, 0)) # Clear the screen with black color
         player.draw(screen) # Draw the player
         pygame.display.flip() # Update the display
