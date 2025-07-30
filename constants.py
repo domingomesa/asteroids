@@ -1,9 +1,9 @@
-SCREEN_WIDTH = 1280
-SCREEN_HEIGHT = 720
+SCREEN_WIDTH = 1280 # Width of the game window
+SCREEN_HEIGHT = 720 # Height of the game window
 
-ASTEROID_MIN_RADIUS = 20
-ASTEROID_KINDS = 3
-ASTEROID_SPAWN_RATE = 0.8  # seconds
-ASTEROID_MAX_RADIUS = ASTEROID_MIN_RADIUS * ASTEROID_KINDS
+ASTEROID_MIN_RADIUS = 20 # Minimum radius of asteroids
+ASTEROID_KINDS = 3 # Number of different asteroid kinds
+ASTEROID_SPAWN_RATE = 0.8  # Asteroid spawn rate in seconds
+ASTEROID_MAX_RADIUS = ASTEROID_MIN_RADIUS * ASTEROID_KINDS # Maximum radius of asteroids
 
-PLAYER_RADIUS = 20
+PLAYER_RADIUS = 20 # Radius of the player
