@@ -1,6 +1,7 @@
 import pygame
 from constants import *
 from player import Player
+import sys
 
 def main(): # Main function to run the game
     pygame.init() # Initialize Pygame
@@ -15,10 +16,12 @@ def main(): # Main function to run the game
         # Handle events
         for event in pygame.event.get(): # Loop through all events
             if event.type == pygame.QUIT: # Check if the window is closed
+                pygame.quit() # Quit Pygame
+                sys.exit() # Exit the program
                 return # Exit the game loop
 
         player.update(dt) # Update the player's state based on input
-        
+
         screen.fill((0, 0, 0)) # Clear the screen with black color
         player.draw(screen) # Draw the player
         pygame.display.flip() # Update the display

@@ -2,10 +2,15 @@ import pygame
 from constants import *
 from circleshape import CircleShape
 
-class Player(CircleShape): # Player class inherits from CircleShape
+# Player class for the Asteroids game
+# This class represents the player controlled spaceship in the game.
+# It inherits from CircleShape, which provides basic properties like position and radius.
+# The player can rotate and move forward or backward based on keyboard input.
+# The player is represented as a triangle shape that points in the direction of movement.
+class Player(CircleShape):
     def __init__(self, x, y): # Constructor to initialize the player
         super().__init__(x, y, PLAYER_RADIUS) # Call the parent constructor with position and radius
-        self.rotation = 0 # Initialize rotation angle
+        self.rotation = 0 # Initialize the rotation angle to 0 degrees
 
     def draw(self, screen): # Method to draw the player on the screen
         pygame.draw.polygon(screen, (255, 255, 255), self.triangle(), 2) # Draw a triangle representing the player
@@ -17,7 +22,7 @@ class Player(CircleShape): # Player class inherits from CircleShape
         b = self.position - forward * self.radius - right # Calculate the left vertex of the triangle
         c = self.position - forward * self.radius + right # Calculate the right vertex of the triangle
         return [a, b, c] # Return the vertices of the triangle as a list
-    
+
     def update(self, dt): # Method to update the player's state
         keys = pygame.key.get_pressed() # Get the current state of all keys
 
