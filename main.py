@@ -7,6 +7,12 @@ def main(): # Main function to run the game
     pygame.init() # Initialize Pygame
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT)) # Create a window with the specified width and height
     clock = pygame.time.Clock() # Create a clock to manage frame rate
+
+    updateable = pygame.sprite.Group() # Create a group for updateable objects
+    drawable = pygame.sprite.Group() # Create a group for drawable objects
+
+    Player.containers = (updateable, drawable) # Set the containers for the Player class
+
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2) # Create a player at the center of the screen
 
     dt = 0 # Initialize delta time
@@ -20,14 +26,17 @@ def main(): # Main function to run the game
                 sys.exit() # Exit the program
                 return # Exit the game loop
 
-        player.update(dt) # Update the player's state based on input
+        updateable.update(dt) # Update the player's state based on input
 
         screen.fill((0, 0, 0)) # Clear the screen with black color
-        player.draw(screen) # Draw the player
+
+        for each in drawable: # Loop through all drawable players
+            each.draw(screen) # Draw each player on the screen
+
         pygame.display.flip() # Update the display
 
-        # Limit frame rate to 60 FPS
-        dt = clock.tick(60) / 1000 # Convert milliseconds to seconds
+        # Cap the frame rate and calculate delta time
+        dt = clock.tick(60) / 1000 # Limit to 60 FPS and get delta time in seconds
 
 if __name__ == "__main__": # Check if this script is being run directly
     main() # Start the game
