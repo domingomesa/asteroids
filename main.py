@@ -35,6 +35,12 @@ def main(): # Main function to run the game
 
         updateable.update(dt) # Update the player's state based on input
 
+        for asteroid in asteroids: # Loop through all asteroids
+            if player.check_collision(asteroid): # Check for collisions with the player
+                print("Game Over!") # Print game over message
+                pygame.quit() # Quit Pygame
+                sys.exit() # Exit the program
+
         screen.fill((0, 0, 0)) # Clear the screen with black color
 
         for each in drawable: # Loop through all drawable players

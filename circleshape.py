@@ -2,16 +2,16 @@ import pygame
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
-    def __init__(self, x, y, radius):
+    def __init__(self, x, y, radius):  # Initialize the circle shape
         # we will be using this later
-        if hasattr(self, "containers"):
-            super().__init__(self.containers)
+        if hasattr(self, "containers"):  # Check if the sprite belongs to a group
+            super().__init__(self.containers)  # Call the parent constructor with the group
         else:
-            super().__init__()
+            super().__init__()  # Call the parent constructor without a group
 
-        self.position = pygame.Vector2(x, y)
-        self.velocity = pygame.Vector2(0, 0)
-        self.radius = radius
+        self.position = pygame.Vector2(x, y)  # Set the position
+        self.velocity = pygame.Vector2(0, 0)  # Set the initial velocity
+        self.radius = radius  # Set the radius
 
     def draw(self, screen):
         # sub-classes must override
@@ -20,3 +20,6 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt):
         # sub-classes must override
         pass
+    
+    def check_collision(self, circleshape_object):
+        return self.position.distance_to(circleshape_object.position) <= (self.radius + circleshape_object.radius) # Check if this circle shape collides with another circle shape
