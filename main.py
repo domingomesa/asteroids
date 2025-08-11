@@ -3,6 +3,7 @@ from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 import sys
 
 def main(): # Main function to run the game
@@ -13,10 +14,13 @@ def main(): # Main function to run the game
     updateable = pygame.sprite.Group() # Create a group for updateable objects
     drawable = pygame.sprite.Group() # Create a group for drawable objects
     asteroids = pygame.sprite.Group() # Create a group for asteroids
+    shots = pygame.sprite.Group() # Create a group for shots
 
     Asteroid.containers = (asteroids, updateable, drawable) # Set the containers for the Asteroid class
     AsteroidField.containers = updateable # Set the containers for the AsteroidField class
     asteroidfield = AsteroidField() # Create an asteroid field
+
+    Shot.containers = (shots, updateable, drawable) # Set the containers for the Shot class
 
     Player.containers = (updateable, drawable) # Set the containers for the Player class
 

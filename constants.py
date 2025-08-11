@@ -9,3 +9,6 @@ ASTEROID_MAX_RADIUS = ASTEROID_MIN_RADIUS * ASTEROID_KINDS # Maximum radius of a
 PLAYER_RADIUS = 20 # Radius of the player
 PLAYER_TURN_SPEED = 300 # Player turn speed in degrees per second
 PLAYER_SPEED = 200 # Player speed in pixels per second
+SHOT_RADIUS = 5 # Radius of the shot
+PLAYER_SHOOT_SPEED = 500 # Player shoot speed in pixels per second
+PLAYER_SHOOT_COOLDOWN = 0.3 # Player shoot cooldown in seconds
