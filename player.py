@@ -17,6 +17,8 @@ class Player(CircleShape):
     def draw(self, screen): # Method to draw the player on the screen
         pygame.draw.polygon(screen, (255, 255, 255), self.triangle(), 2) # Draw a triangle representing the player
 
+       # self.draw_hitbox(screen, (0, 255, 0)) # Draw the Player hitbox in green
+
     def triangle(self): # Method to calculate the vertices of the triangle representing the player
         forward = pygame.Vector2(0, 1).rotate(self.rotation) # Calculate the forward direction based on the rotation
         right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5 # Calculate the right direction for the triangle

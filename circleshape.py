@@ -16,6 +16,10 @@ class CircleShape(pygame.sprite.Sprite):
     def draw(self, screen):
         # sub-classes must override
         pass
+    
+   # def draw_hitbox(self, screen, color=(255, 0, 0)):
+   #     """Draw the circular hitbox with a colored outline (default: red)"""
+   #     pygame.draw.circle(screen, color, self.position, self.radius, 1)
 
     def update(self, dt):
         # sub-classes must override

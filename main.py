@@ -44,6 +44,11 @@ def main(): # Main function to run the game
                 print("Game Over!") # Print game over message
                 pygame.quit() # Quit Pygame
                 sys.exit() # Exit the program
+            for shot in shots: # Loop through all shots
+                if shot.check_collision(asteroid): # Check for collisions between shots and asteroids
+                    shot.kill() # Remove the shot
+                    asteroid.kill() # Remove the asteroid
+                    break # Stop checking other shots
 
         screen.fill((0, 0, 0)) # Clear the screen with black color
 
