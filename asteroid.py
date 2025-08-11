@@ -6,7 +6,7 @@ from constants import *
 class Asteroid(CircleShape): # Asteroid class for the Asteroids game
     def __init__(self, x, y, radius): # Constructor to initialize the asteroid
         super().__init__(x, y, radius) # Call the parent constructor with position and radius
-    
+
     def draw(self, screen): # Method to draw the asteroid on the screen
         pygame.draw.circle(screen, (255, 255, 255), self.position, self.radius, 2) # Draw the asteroid as a circle
 
@@ -14,9 +14,10 @@ class Asteroid(CircleShape): # Asteroid class for the Asteroids game
         self.position += self.velocity * dt # Update the position based on the velocity and delta time
 
     def split(self):
-        self.kill()
-        if self.radius <= ASTEROID_MIN_RADIUS:
-            return
+        self.kill() # Remove the asteroid
+
+        if self.radius <= ASTEROID_MIN_RADIUS: # If the asteroid is too small, just remove it
+            return # Remove the asteroid
 
         random_angle = random.uniform(20, 50) # Random angle for the new split asteroids
         new_radius = self.radius - ASTEROID_MIN_RADIUS # Calculate the radius for the new asteroids

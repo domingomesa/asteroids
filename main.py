@@ -18,10 +18,10 @@ def main(): # Main function to run the game
 
     Asteroid.containers = (asteroids, updateable, drawable) # Set the containers for the Asteroid class
     AsteroidField.containers = updateable # Set the containers for the AsteroidField class
+
     asteroidfield = AsteroidField() # Create an asteroid field
 
     Shot.containers = (shots, updateable, drawable) # Set the containers for the Shot class
-
     Player.containers = (updateable, drawable) # Set the containers for the Player class
 
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2) # Create a player at the center of the screen
