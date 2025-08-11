@@ -6,7 +6,7 @@ ASTEROID_KINDS = 3 # Number of different asteroid kinds
 ASTEROID_SPAWN_RATE = 0.8  # Asteroid spawn rate in seconds
 ASTEROID_MAX_RADIUS = ASTEROID_MIN_RADIUS * ASTEROID_KINDS # Maximum radius of asteroids
 
-PLAYER_RADIUS = 20 # Radius of the player
+PLAYER_RADIUS = 20 # Radius of the player (hitbox)
 PLAYER_TURN_SPEED = 300 # Player turn speed in degrees per second
 PLAYER_SPEED = 200 # Player speed in pixels per second
 SHOT_RADIUS = 5 # Radius of the shot

@@ -47,7 +47,7 @@ def main(): # Main function to run the game
             for shot in shots: # Loop through all shots
                 if shot.check_collision(asteroid): # Check for collisions between shots and asteroids
                     shot.kill() # Remove the shot
-                    asteroid.kill() # Remove the asteroid
+                    asteroid.split() # Split the asteroid
                     break # Stop checking other shots
 
         screen.fill((0, 0, 0)) # Clear the screen with black color
